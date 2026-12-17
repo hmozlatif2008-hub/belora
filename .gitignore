@@ -1,4 +1,4 @@
 node_modules/
-client/dist/
-server/data/*.sqlite*
+frontend/dist/
+backend/data/*.sqlite*
 .env

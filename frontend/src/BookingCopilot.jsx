@@ -154,8 +154,8 @@ export default function BookingCopilot() {
           <button onClick={()=>ask('What can I do on the Lookbook page?')}>Explore the site</button>
         </div>}
       </div>
-      {aiState==='not_configured'&&<div className="copilot-connection-note" role="status"><b>General AI chat is not connected.</b> Add a new <code>GEMINI_API_KEY</code> to the project’s <code>.env</code> file, then restart the server. BELORA salon and service search still works.</div>}
-      {aiState==='unavailable'&&<div className="copilot-connection-note" role="status"><b>The AI service could not answer.</b> BELORA catalogue search still works. Check the Gemini key and usage limit in the project’s <code>.env</code> file, then restart the server.</div>}
+      {aiState==='not_configured'&&<div className="copilot-connection-note" role="status"><b>General AI chat is not connected.</b> Add a new <code>GEMINI_API_KEY</code> to the project’s <code>.env</code> file, then restart the backend. BELORA salon and service search still works.</div>}
+      {aiState==='unavailable'&&<div className="copilot-connection-note" role="status"><b>The AI service could not answer.</b> BELORA catalogue search still works. Check the Gemini key and usage limit in the project’s <code>.env</code> file, then restart the backend.</div>}
       {notice&&<p className="copilot-notice" role="status">{notice}</p>}
       <form className="copilot-compose" onSubmit={event=>{event.preventDefault();ask(input)}}>
         <input ref={inputRef} value={input} onChange={event=>setInput(event.target.value)} placeholder={aiConfigured?'Ask me anything…':'Ask about BELORA salons and services…'} maxLength="1200" aria-label="Message BELORA Copilot"/>
